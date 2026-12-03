@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f7f9fd">
   <link rel="icon" href="../assets/favicon.png" type="image/png">
   <title>Privacy Policy — Set Default Search Engine</title>
-  <link rel="stylesheet" href="../style.css?v=20261105-hover-fix">
+  <link rel="stylesheet" href="../style.css?v=20261203-search-provider">
   <style>
     .privacy-header { min-height: 78px; width: min(1160px, calc(100% - 64px)); margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid #e4eaf2; }
     .privacy-back { color: #66738b; font-size: 13px; font-weight: 600; }
@@ -40,7 +40,7 @@
   <main class="privacy-page">
     <div class="section-kicker">PRIVACY &amp; DATA</div>
     <h1>Privacy Policy</h1>
-    <p class="privacy-updated">Last updated: November 5, 2026</p>
+    <p class="privacy-updated">Last updated: December 3, 2026</p>
     <p class="privacy-lede">Set Default Search Engine is a Chrome extension that lets you choose which supported search engine handles your searches. This policy explains what the extension and this website do with information.</p>
 
     <nav class="privacy-toc" aria-label="Table of contents">
@@ -60,8 +60,8 @@
     <section id="overview" class="privacy-section">
       <div class="section-kicker">01</div>
       <h2>Overview</h2>
-      <p>The extension does not operate an account system or a server and does not send your information to its developer. It stores your selected search engine in Chrome on your device and uses Chrome's declarative network request feature to redirect supported search result pages to that engine.</p>
-      <div class="privacy-callout">Your search query is sent to the search provider that ultimately displays your results. Each provider handles that query under its own privacy policy.</div>
+      <p>The extension registers Default Search as Chrome’s search provider through the Settings Overrides API. Your chosen destination engine is stored locally in Chrome. When you search from the address bar with Default Search active, Chrome requests https://defaultsearch.online/search/?q= followed by your query. The extension reads your saved choice on that page and sends you to the chosen search engine. It does not intercept searches made directly on other providers’ websites.</p>
+      <div class="privacy-callout">Your query first reaches the hosting infrastructure serving defaultsearch.online, then the search provider displaying your results. Those services process the query and ordinary connection information under their own privacy policies. Do not treat this search route as private from the website hosting provider.</div>
     </section>
 
     <section id="extension-data" class="privacy-section">
@@ -70,7 +70,7 @@
       <p>The extension uses the following information only to provide its search selection feature:</p>
       <ul>
         <li><strong>Selected search engine:</strong> the provider you chose, stored locally with <code>chrome.storage.local</code> so the choice is restored after Chrome restarts.</li>
-        <li><strong>Search page address:</strong> Chrome's Declarative Net Request API checks supported search result navigations and redirects them according to your selection. The extension does not separately collect, log, or transmit the address or search terms.</li>
+        <li><strong>Search query:</strong> Chrome includes your query in the URL of our registered search page. A packaged extension script runs only on that page, reads the locally saved destination and constructs its search URL. The query is not sent to an application database or analytics service by our code, but the website hosting provider and destination search engine receive the requests.</li>
       </ul>
       <p>The extension does not request your name, email address, account credentials, precise location, or browsing history for collection. It does not include advertising, analytics, or tracking code.</p>
     </section>
@@ -79,25 +79,25 @@
       <div class="section-kicker">03</div>
       <h2>Search providers</h2>
       <p>When a search is redirected, the selected provider receives the resulting request, which can include your search terms and ordinary connection data such as your IP address and browser details. Supported providers include Google, Bing, DuckDuckGo, Yahoo, Qwant, Perplexity, Startpage, Ecosia, and Brave.</p>
-      <p>These providers are independent services. Their privacy policies and data practices apply after your browser connects to them. The extension's developer does not receive the search query through the extension.</p>
+      <p>These providers are independent services. Their privacy policies and data practices apply after your browser connects to them. The extension does not keep a search history database or synchronize your selected engine to a server. The first request still reaches our website’s hosting infrastructure.</p>
     </section>
 
     <section id="website" class="privacy-section">
       <div class="section-kicker">04</div>
       <h2>Website and analytics</h2>
-      <p>This website does not ask you to create an account, does not use advertising or analytics, and does not set cookies. Images are served with the website. Fonts load from Google Fonts; Google may receive ordinary connection data such as your IP address and browser details. The website stores your language preference locally in your browser when you use the language selector. This preference is not sent to the extension developer. The hosting provider may process ordinary connection information needed to serve the website.</p>
+      <p>This website does not ask you to create an account and our code does not add advertising, analytics or tracking cookies. Images are served with the website. Fonts load from Google Fonts; Google may receive ordinary connection data such as your IP address and browser details. The website stores your language preference locally in your browser when you use the language selector. This preference is not sent to the extension developer. The site is hosted with GitHub Pages. Requests to the search page include the query in the URL; GitHub and its delivery infrastructure may process request URLs, IP addresses and browser details in access or security logs. Their retention and processing practices are governed by their own policies. The search page does not load Google Fonts or other external scripts. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub’s privacy statement</a>.</p>
     </section>
 
     <section id="sharing" class="privacy-section">
       <div class="section-kicker">05</div>
       <h2>Sharing and retention</h2>
-      <p>The extension does not automatically send information to its developer. If you voluntarily submit the uninstall feedback form, the support team receives your selected reason, comment, extension version, and form language by email. This feedback is submitted through Google Forms and may be delivered to our support mailbox through the form’s notification settings to improve the extension. Google processes submissions under its own privacy policy. Do not include sensitive information in your comment. Feedback is retained in Google Forms and, if notifications are enabled, the support mailbox until it is deleted when no longer needed for support and product improvement. Your selected engine remains in Chrome's local extension storage until you change it, remove the extension, or clear the browser's extension data. Search providers may retain search requests under their own policies.</p>
+      <p>Our extension code does not implement application-level search logging or upload search history. However, the registered search route makes a request containing your query to our website’s hosting provider before visiting the chosen engine. If you voluntarily submit the uninstall feedback form, the support team receives your selected reason, comment, extension version, and form language by email. This feedback is submitted through Google Forms and may be delivered to our support mailbox through the form’s notification settings to improve the extension. Google processes submissions under its own privacy policy. Do not include sensitive information in your comment. Feedback is retained in Google Forms and, if notifications are enabled, the support mailbox until it is deleted when no longer needed for support and product improvement. Your selected engine remains in Chrome's local extension storage until you change it, remove the extension, or clear the browser's extension data. Hosting providers and search providers may retain request data under their own policies; our code does not control their infrastructure logs.</p>
     </section>
 
     <section id="choices" class="privacy-section">
       <div class="section-kicker">06</div>
       <h2>Your choices</h2>
-      <p>You can select another provider at any time by opening the extension popup. You can stop the extension from redirecting searches by disabling or uninstalling it in <code>chrome://extensions</code>. Uninstalling the extension also removes its locally stored selection from Chrome. After uninstalling, Chrome may open an optional feedback page. Opening that page does not automatically submit a feedback report.</p>
+      <p>You can select another provider at any time by opening the extension popup. You can stop using this search route by choosing another search provider in Chrome’s settings, or by disabling or uninstalling the extension in <code>chrome://extensions</code>. Uninstalling the extension also removes its locally stored selection from Chrome. After uninstalling, Chrome may open an optional feedback page. Opening that page does not automatically submit a feedback report.</p>
     </section>
 
     <section id="children" class="privacy-section">

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; form-action https://www.google.com; base-uri 'none'; object-src 'none'">
+  <title>Default Search</title><link rel="icon" href="../assets/favicon.png"><link rel="stylesheet" href="search.css">
+</head>
+<body><main>
+  <header><img src="../assets/logo.svg" width="40" height="40" alt=""><span>Default Search</span></header>
+  <h1 id="heading">Opening your selected search engine…</h1>
+  <p id="status" role="status">Your extension reads your saved choice on this page.</p>
+  <section id="fallback" hidden>
+    <p id="help">If you are still here, enable the extension or choose a search engine below. Direct searches on other sites are not changed.</p>
+    <form id="search-form" action="https://www.google.com/search" method="get">
+      <label id="query-label" for="query">Search query</label><input id="query" name="q" type="search" autocomplete="off" required>
+      <label id="engine-label" for="engine">Search engine</label><select id="engine"></select>
+      <button id="submit" type="submit">Search</button>
+    </form>
+    <p class="note" id="privacy-note">This page is served by our hosting provider. Your query reaches this site before you are sent to the search engine.</p>
+    <a id="privacy" href="../privacy/" rel="noreferrer">Privacy Policy</a>
+  </section>
+  <noscript><p>JavaScript or the extension is needed for automatic routing. You can search with Google below.</p><form action="https://www.google.com/search" method="get"><label>Search query <input name="q" type="search" required></label><button type="submit">Search with Google</button></form></noscript>
+</main><script src="search-config.js"></script><script src="search.js"></script></body></html>

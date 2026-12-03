@@ -7,10 +7,22 @@ is no build step.
 
 Live URL: https://defaultsearch.online/
 
-The page explains that the extension redirects result navigations from supported
-search engines, including address-bar searches when Chrome uses a supported
-provider. Chrome's displayed search setting itself remains unchanged.
+## Official search provider endpoint
 
+`/search/` is the owned HTTPS route registered by the extension through
+`chrome_settings_overrides.search_provider`. The packaged extension content script
+reads its locally saved engine and routes the query to a fixed provider URL.
+The website alone cannot read extension preferences: if the extension is disabled
+or unavailable, this page offers a manual search form instead of silently choosing.
+
+`search/search-config.js` must be byte-identical to `extension/search-config.js`
+in the extension repo. The endpoint has no third-party JS, analytics or remote
+fonts, and uses `no-referrer`. The request still reaches GitHub Pages, so the
+query/connection-data handling is disclosed in the privacy policy.
+
+Deploy this page before distributing the corrected extension. Store review is a
+separate action requiring explicit product-owner approval; deployment of this
+website is not a request for store submission.
 
 Preview locally: `python3 -m http.server 8765 --directory .`
 Open http://localhost:8765/. The demo does not change browser search settings.
@@ -29,3 +41,5 @@ is not embedded in the frontend; email notifications depend on Google Forms sett
 No server-side relay is used.
 
 Tests: `node --test tests/feedback.test.cjs`.
+
+Tests: `node --test tests/*.cjs`.

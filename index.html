@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f7f9fd">
   <title>Set Default Search Engine — search your way</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=20261105-hover-fix">
+  <link rel="stylesheet" href="style.css?v=20261203-search-provider">
 </head>
 <body>
   <header class="site-header">
@@ -32,14 +32,14 @@
           <a class="button button-primary" href="https://chromewebstore.google.com/detail/set-default-search-engine/pnplooooeljidffpakjpbhjgmlfinbaf" target="_blank" rel="noopener noreferrer"><span data-i18n="explore">Explore the extension</span> <span aria-hidden="true">↗</span></a>
           <a class="button button-text" href="#how"><span data-i18n="navHow">How it works</span> <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="hero-detail"><span class="check">✓</span> <span data-i18n="restart">Your choice survives browser restarts</span> <span class="detail-sep">·</span> <span data-i18n="supported">Works with supported search engines</span></div>
+        <div class="hero-detail"><span class="check">✓</span> <span data-i18n="restart">Your choice survives browser restarts</span> <span class="detail-sep">·</span> <span data-i18n="supported">Works when Default Search is active</span></div>
       </div>
       <div class="demo-stage">
         <div class="demo-caption"><span class="caption-dot"></span><span data-i18n="demoLabel">TRY THE POPUP</span><span class="demo-caption-line"></span></div>
         <div class="demo-popup" aria-label="Extension demo">
           <div class="popup-header"><img src="assets/logo.svg" width="34" height="34" alt=""><div><h2 data-i18n="popupTitle">Search engine</h2><p class="selected-label"><span class="selected-dot"></span><bdi id="selected-name">Google</bdi></p></div></div>
           <div id="demo-engines" class="demo-engines" role="group" aria-label="Search engines"></div>
-          <p class="demo-foot" data-i18n="popupNote">Searches from the address bar and supported search sites will open with your selected engine.</p>
+          <p class="demo-foot" data-i18n="popupNote">Address bar searches use your choice when Default Search is your active Chrome search provider.</p>
         </div>
         <p class="demo-disclaimer" data-i18n="demoNote">An interactive preview. Your browser settings stay unchanged.</p>
       </div>
@@ -52,7 +52,7 @@
         <div class="steps">
           <article><span class="step-number">01</span><h3 data-i18n="step1Title">Open the popup</h3><p data-i18n="step1">Click the Set Default Search Engine icon next to Chrome's address bar.</p></article>
           <article><span class="step-number">02</span><h3 data-i18n="step2Title">Choose an engine</h3><p data-i18n="step2">Pick one of nine options. Your choice stays saved when you restart the browser.</p></article>
-          <article><span class="step-number">03</span><h3 data-i18n="step3Title">Search as usual</h3><p data-i18n="step3">Enter a query in Chrome's address bar. Results open with your selected engine.</p></article>
+          <article><span class="step-number">03</span><h3 data-i18n="step3Title">Search as usual</h3><p data-i18n="step3">Keep Default Search active in Chrome, then enter a query in the address bar. Results open with the engine you selected.</p></article>
         </div>
       </div>
     </section>
@@ -65,19 +65,19 @@
     </section>
 
     <section class="clarity-section">
-      <div class="section-wrap clarity-grid"><div><div class="section-kicker" data-i18n="clarityKicker">GOOD TO KNOW</div><h2 data-i18n="clarityTitle">Your search, your choice.</h2></div><p data-i18n="clarity">The extension redirects searches from supported sites to the engine you choose. Chrome's displayed search setting stays the same. Searches you make directly on a supported site are redirected too.</p></div>
+      <div class="section-wrap clarity-grid"><div><div class="section-kicker" data-i18n="clarityKicker">GOOD TO KNOW</div><h2 data-i18n="clarityTitle">Your search, your choice.</h2></div><p data-i18n="clarity">The extension registers Default Search as Chrome’s search provider using Chrome’s settings API. Address bar searches visit defaultsearch.online/search/ and are then sent to the engine you chose. Searches made directly on other sites are not changed.</p></div>
     </section>
 
     <section id="faq" class="faq-section section-wrap">
       <div class="section-kicker" data-i18n="faqKicker">FREQUENTLY ASKED QUESTIONS</div><h2 data-i18n="faqTitle">Good to know</h2>
       <details><summary data-i18n="faq1">Will my choice stay saved after I restart Chrome?</summary><p data-i18n="answer1">Yes. Your selected engine is stored locally in the browser and restored the next time you open the popup.</p></details>
-      <details><summary data-i18n="faq2">Does it work with address bar searches?</summary><p data-i18n="answer2">Yes, when Chrome's configured search engine is one of the supported options. The extension redirects its results page to the engine you selected.</p></details>
+      <details><summary data-i18n="faq2">Does it work with address bar searches?</summary><p data-i18n="answer2">Yes, while Default Search is your active Chrome search provider. Chrome first opens our search page, where the extension reads your saved choice and sends you to that engine. If you choose another default provider in Chrome, the extension does not intercept its searches.</p></details>
       <details><summary data-i18n="faq3">Do I need an account?</summary><p data-i18n="answer3">No. You can choose an engine and search without signing up.</p></details>
     </section>
 
     <section id="install" class="install-section section-wrap"><div class="install-card"><div><div class="section-kicker" data-i18n="installKicker">START WITH YOUR FAVORITE</div><h2 data-i18n="installTitle">Nine ways to find an answer.</h2><p data-i18n="installLead">Choose your favorite search engine and get started in Chrome.</p></div><a class="button button-primary" href="https://chromewebstore.google.com/detail/set-default-search-engine/pnplooooeljidffpakjpbhjgmlfinbaf" target="_blank" rel="noopener noreferrer"><span data-i18n="addChrome">Add to Chrome</span> <span aria-hidden="true">↗</span></a></div></section>
   </main>
   <footer><span class="brand"><img src="assets/logo.svg" width="34" height="34" alt=""> Set Default Search Engine</span><span>© 2026 Set Default Search Engine</span><a href="/privacy/" data-i18n="privacy">Privacy Policy</a></footer>
-  <script src="script.js?v=20261105-hover-fix"></script>
+  <script src="script.js?v=20261203-search-provider"></script>
 </body>
 </html>
