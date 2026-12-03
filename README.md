@@ -43,3 +43,7 @@ No server-side relay is used.
 Tests: `node --test tests/feedback.test.cjs`.
 
 Tests: `node --test tests/*.cjs`.
+
+The 0.4.1 packaged disclosure must be confirmed before automatic onward routing.
+This does not prevent Chrome's initial query-bearing request to this hosted page.
+The privacy policy explains that limit and states Limited Use compliance.

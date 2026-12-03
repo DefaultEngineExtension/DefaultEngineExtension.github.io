@@ -70,9 +70,10 @@
       <p>The extension uses the following information only to provide its search selection feature:</p>
       <ul>
         <li><strong>Selected search engine:</strong> the provider you chose, stored locally with <code>chrome.storage.local</code> so the choice is restored after Chrome restarts.</li>
+        <li><strong>Notice confirmation:</strong> a local version flag records whether you confirmed the search-data notice. It prevents repeated notices on later updates and enables automatic onward routing. It is not synchronized to a server.</li>
         <li><strong>Search query:</strong> Chrome includes your query in the URL of our registered search page. A packaged extension script runs only on that page, reads the locally saved destination and constructs its search URL. The query is not sent to an application database or analytics service by our code, but the website hosting provider and destination search engine receive the requests.</li>
       </ul>
-      <p>The extension does not request your name, email address, account credentials, precise location, or browsing history for collection. It does not include advertising, analytics, or tracking code.</p>
+      <p>The extension does not access Chrome’s history database or request your name, email address, account credentials, or precise location. It does process the search query and search-page URL through the route described above. It does not include advertising, analytics, or tracking code.</p>
     </section>
 
     <section id="search-providers" class="privacy-section">
@@ -91,12 +92,14 @@
     <section id="sharing" class="privacy-section">
       <div class="section-kicker">05</div>
       <h2>Sharing and retention</h2>
-      <p>Our extension code does not implement application-level search logging or upload search history. However, the registered search route makes a request containing your query to our website’s hosting provider before visiting the chosen engine. If you voluntarily submit the uninstall feedback form, the support team receives your selected reason, comment, extension version, and form language by email. This feedback is submitted through Google Forms and may be delivered to our support mailbox through the form’s notification settings to improve the extension. Google processes submissions under its own privacy policy. Do not include sensitive information in your comment. Feedback is retained in Google Forms and, if notifications are enabled, the support mailbox until it is deleted when no longer needed for support and product improvement. Your selected engine remains in Chrome's local extension storage until you change it, remove the extension, or clear the browser's extension data. Hosting providers and search providers may retain request data under their own policies; our code does not control their infrastructure logs.</p>
+      <p>Our use of user data complies with the Chrome Web Store User Data Policy, including the Limited Use requirements. We use and transfer data only to provide or improve the disclosed search functionality and optional product feedback, or as otherwise permitted by that policy. We do not sell user data or use it for personalized advertising or credit decisions.</p>
+      <p>Our extension code does not implement application-level search logging or upload search history. However, the registered search route makes a request containing your query to our website’s hosting provider before visiting the chosen engine. If you voluntarily submit the uninstall feedback form, your selected reason, comment, extension version, and form language are stored in the product’s Google Form, where the support team can review them to improve the extension. Email notifications depend on the form owner’s settings and are not guaranteed. Google processes submissions under its own privacy policy. Do not include sensitive information in your comment. Feedback is retained in Google Forms and, if notifications are enabled, the support mailbox until it is deleted when no longer needed for support and product improvement. Your selected engine and notice confirmation remain in Chrome's local extension storage until you change it, remove the extension, or clear the browser's extension data. Hosting providers and search providers may retain request data under their own policies; our code does not control their infrastructure logs.</p>
     </section>
 
     <section id="choices" class="privacy-section">
       <div class="section-kicker">06</div>
       <h2>Your choices</h2>
+      <p>On first installation and on migration to this search route, the extension displays a notice explaining the query transfer to GitHub Pages and the selected provider. Automatic forwarding by the extension requires confirmation of that notice. Chrome can still request our registered search endpoint with your query whenever Default Search is active, including before confirmation; to avoid those requests, disable the extension before searching. A confirmation does not undo requests already made to the website.</p>
       <p>You can select another provider at any time by opening the extension popup. You can stop using this search route by choosing another search provider in Chrome’s settings, or by disabling or uninstalling the extension in <code>chrome://extensions</code>. Uninstalling the extension also removes its locally stored selection from Chrome. After uninstalling, Chrome may open an optional feedback page. Opening that page does not automatically submit a feedback report.</p>
     </section>
 
